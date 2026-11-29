@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>n8n Automation - Fluxo &amp; Projetos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --n8n-coral: #FF6D5A;
+            --n8n-pink: #ea4262;
+            --n8n-green: #22c55e;
+            --n8n-border: rgba(255, 109, 90, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            font-family: 'Inter Tight', sans-serif;
+            background-color: #100e14;
+            background-image:
+                radial-gradient(circle at 18% 18%, rgba(234, 66, 98, 0.18) 0%, transparent 48%),
+                radial-gradient(circle at 82% 78%, rgba(255, 109, 90, 0.14) 0%, transparent 48%),
+                linear-gradient(135deg, #0b0b10 0%, #14121b 50%, #100f18 100%);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #f8fafc;
+        }
+
+        .overlay {
+            background: rgba(12, 12, 18, 0.45);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            min-height: 100vh;
+            padding: 45px 20px 70px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1020px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .title-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.3rem;
+            background: linear-gradient(to right, #ff8a75, #FF6D5A, #ea4262);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            color: #ff8a75;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: rgba(24, 24, 34, 0.88);
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 109, 90, 0.35);
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 109, 90, 0.2);
+            transform: translateX(-5px);
+            box-shadow: 0 4px 15px rgba(255, 109, 90, 0.28);
+        }
+
+        .back-btn svg {
+            margin-right: 8px;
+        }
+
+        /* Section Titles */
+        .section-heading {
+            margin: 0 0 8px 0;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .section-heading span {
+            color: var(--n8n-coral);
+        }
+
+        .section-sub {
+            margin: 0 0 18px 0;
+            font-size: 0.98rem;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        /* Section 1: Live n8n Workflow Editor Panel */
+        .editor-window {
+            background: #18191f;
+            border: 1px solid #2e313d;
+            border-radius: 16px;
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), 0 0 35px rgba(255, 109, 90, 0.12);
+            overflow: hidden;
+        }
+
+        .editor-topbar {
+            background: #20222b;
+            padding: 13px 20px;
+            border-bottom: 1px solid #2e313d;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .window-dots {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-shrink: 0;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        .dot.red { background: #ef4444; }
+        .dot.yellow { background: #f59e0b; }
+        .dot.green { background: #22c55e; }
+
+        .workflow-title-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: #e2e8f0;
+        }
+
+        .n8n-mini-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px 7px;
+            border-radius: 5px;
+            background: rgba(255, 109, 90, 0.16);
+            border: 1px solid rgba(255, 109, 90, 0.4);
+            color: #FF6D5A;
+            font-weight: 700;
+            font-size: 0.74rem;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: #292c37;
+            color: #9ea3b8;
+            border: 1px solid #3a3e4d;
+            transition: all 0.25s ease;
+        }
+
+        .status-pill.running {
+            background: #3b2224;
+            color: #ff9b8e;
+            border-color: rgba(255, 109, 90, 0.5);
+        }
+
+        .status-pill.success {
+            background: #143324;
+            color: #4ade80;
+            border-color: rgba(34, 197, 94, 0.5);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #6d7388;
+        }
+
+        .status-pill.running .status-dot {
+            background: #ff6d5a;
+            box-shadow: 0 0 8px #ff6d5a;
+        }
+
+        .status-pill.success .status-dot {
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+        }
+
+        .restart-btn {
+            background: rgba(255, 109, 90, 0.14);
+            border: 1px solid rgba(255, 109, 90, 0.35);
+            color: #ffb4a8;
+            padding: 5px 12px;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .restart-btn:hover {
+            background: rgba(255, 109, 90, 0.28);
+            color: #ffffff;
+        }
+
+        .n8n-canvas-grid {
+            background-color: #18191f;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.2px, transparent 1.2px);
+            background-size: 18px 18px;
+            padding: 14px 12px;
+        }
+
+        .n8n-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        @keyframes spinRing {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .exec-spinner {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: spinRing 0.9s linear infinite;
+        }
+
+        .node-rect,
+        .conn-base,
+        .conn-arrow,
+        .item-badge,
+        .success-badge {
+            transition: opacity 0.25s ease, fill 0.3s ease, stroke 0.3s ease;
+        }
+
+        /* Section 2: O que é o n8n & Como utilizo */
+        .glass-panel {
+            background: rgba(22, 21, 30, 0.78);
+            border: 1px solid rgba(255, 109, 90, 0.25);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+        }
+
+        .intro-text {
+            color: #cbd5e1;
+            line-height: 1.75;
+            font-size: 1rem;
+            margin: 0 0 22px 0;
+        }
+
+        .intro-text strong {
+            color: #f8fafc;
+        }
+
+        .topic-tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .topic-tab {
+            background: rgba(32, 34, 43, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 14px 16px;
+            color: #e2e8f0;
+            font-family: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .topic-tab:hover {
+            border-color: rgba(255, 109, 90, 0.6);
+            background: rgba(255, 109, 90, 0.1);
+        }
+
+        .topic-tab.active {
+            background: rgba(255, 109, 90, 0.16);
+            border-color: var(--n8n-coral);
+            box-shadow: 0 6px 18px rgba(255, 109, 90, 0.18);
+        }
+
+        .tab-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(255, 109, 90, 0.15);
+            border: 1px solid rgba(255, 109, 90, 0.35);
+            color: #ff8a75;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .tab-label {
+            font-size: 0.94rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .topic-detail-card {
+            background: rgba(15, 16, 24, 0.82);
+            border: 1px solid rgba(255, 109, 90, 0.24);
+            border-radius: 12px;
+            padding: 22px;
+            animation: fadeIn 0.22s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .topic-detail-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.18rem;
+            color: #ff9b8e;
+        }
+
+        .topic-detail-card p {
+            margin: 0 0 14px 0;
+            color: #cbd5e1;
+            line-height: 1.65;
+            font-size: 0.96rem;
+        }
+
+        .topic-detail-card ul {
+            margin: 0 0 16px 18px;
+            padding: 0;
+            color: #cbd5e1;
+            line-height: 1.6;
+            font-size: 0.93rem;
+        }
+
+        .topic-detail-card li {
+            margin-bottom: 6px;
+        }
+
+        .code-wrapper {
+            background: #090a0f;
+            border: 1px solid rgba(255, 109, 90, 0.26);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .code-header {
+            background: #14151e;
+            padding: 8px 14px;
+            border-bottom: 1px solid rgba(255, 109, 90, 0.18);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.77rem;
+            color: #ff9b8e;
+        }
+
+        .copy-code-btn {
+            background: rgba(255, 109, 90, 0.14);
+            border: 1px solid rgba(255, 109, 90, 0.35);
+            color: #ffb4a8;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.74rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .copy-code-btn:hover {
+            background: rgba(255, 109, 90, 0.3);
+            color: #ffffff;
+        }
+
+        pre {
+            margin: 0;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.83rem;
+            line-height: 1.55;
+            color: #fde8e4;
+        }
+
+        /* Section 3: Repositories Showcase */
+        .repos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 20px;
+        }
+
+        .repo-card {
+            background: rgba(22, 23, 33, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .repo-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 109, 90, 0.6);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 109, 90, 0.16);
+        }
+
+        .repo-badge {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            background: rgba(255, 109, 90, 0.14);
+            color: #ff9b8e;
+            border: 1px solid rgba(255, 109, 90, 0.32);
+        }
+
+        .repo-badge.green {
+            background: rgba(37, 211, 102, 0.14);
+            color: #4ade80;
+            border-color: rgba(37, 211, 102, 0.32);
+        }
+
+        .repo-badge.amber {
+            background: rgba(251, 191, 36, 0.14);
+            color: #fbbf24;
+            border-color: rgba(251, 191, 36, 0.32);
+        }
+
+        .repo-card h3 {
+            margin: 0;
+            font-size: 1.25rem;
+            color: #f8fafc;
+        }
+
+        .repo-card p {
+            margin: 0;
+            color: #94a3b8;
+            line-height: 1.6;
+            font-size: 0.93rem;
+            flex-grow: 1;
+        }
+
+        .repo-highlights {
+            margin: 0;
+            padding-left: 16px;
+            color: #cbd5e1;
+            font-size: 0.86rem;
+            line-height: 1.5;
+        }
+
+        .repo-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+            margin-top: 6px;
+        }
+
+        .repo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #FF6D5A;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .repo-link:hover {
+            transform: translateX(3px);
+            color: #ffb4a8;
+        }
+
+        .repo-link.green {
+            color: #4ade80;
+        }
+
+        .repo-link.green:hover {
+            color: #86efac;
+        }
+
+        .private-pill {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 768px) {
+            body, html {
+                background-attachment: scroll;
+            }
+            .overlay {
+                padding: 24px 14px 48px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .glass-panel {
+                padding: 20px 16px;
+            }
+            .topic-detail-card {
+                padding: 16px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <div class="title-group">
+                    <svg width="46" height="46" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="border-radius: 10px; box-shadow: 0 6px 20px rgba(255, 109, 90, 0.35); flex-shrink: 0;">
+                        <rect width="100" height="100" fill="#ea4262"/>
+                        <g stroke="white" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M 30 50 L 38 50" />
+                            <path d="M 54 50 L 60 50 C 66 50, 66 36, 70 36" />
+                            <path d="M 54 50 L 60 50 C 66 50, 66 64, 70 64" />
+                            <circle cx="22" cy="50" r="8" />
+                            <circle cx="46" cy="50" r="8" />
+                            <circle cx="78" cy="36" r="8" />
+                            <circle cx="78" cy="64" r="8" />
+                        </g>
+                    </svg>
+                    <h1>n8n Automation</h1>
+                </div>
+                <a href="index.html#tecnologias" class="back-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Voltar ao Portfólio
+                </a>
+            </div>
+
+            <!-- 1. Simulação ao Vivo do Fluxo n8n -->
+            <section aria-label="Animação do workflow n8n">
+                <h2 class="section-heading">Fluxo de Execução no <span>n8n</span></h2>
+                <p class="section-sub">Simulação fiel ao comportamento visual dos nodes e conexões do editor do n8n durante o ciclo <strong>Webhook → Process Data → Response</strong>.</p>
+
+                <div class="editor-window">
+                    <div class="editor-topbar">
+                        <div class="topbar-left">
+                            <div class="window-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <div class="workflow-title-pill">
+                                <span class="n8n-mini-badge">n8n</span>
+                                <span>Webhook → Process Data → Response</span>
+                            </div>
+                        </div>
+                        <div class="topbar-right">
+                            <div id="workflowStatusPill" class="status-pill">
+                                <span id="workflowStatusDot" class="status-dot"></span>
+                                <span id="workflowStatusText">Idle</span>
+                            </div>
+                            <button type="button" class="restart-btn" onclick="restartWorkflow()">↻ Reiniciar Fluxo</button>
+                        </div>
+                    </div>
+
+                    <div class="n8n-canvas-grid">
+                        <svg class="n8n-svg" viewBox="0 0 880 272" role="img" aria-label="Fluxo animado n8n: Webhook para Process Data para Response">
+                            <defs>
+                                <filter id="glowActive" x="-25%" y="-25%" width="150%" height="150%">
+                                    <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#ff6d5a" flood-opacity="0.6" />
+                                </filter>
+                                <filter id="glowSuccess" x="-25%" y="-25%" width="150%" height="150%">
+                                    <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#22c55e" flood-opacity="0.45" />
+                                </filter>
+                                <filter id="glowOrb" x="-100%" y="-100%" width="300%" height="300%">
+                                    <feGaussianBlur stdDeviation="4.5" result="blur" />
+                                    <feMerge>
+                                        <feMergeNode in="blur" />
+                                        <feMergeNode in="SourceGraphic" />
+                                    </feMerge>
+                                </filter>
+                                <radialGradient id="orbGrad" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#ffffff" />
+                                    <stop offset="45%" stop-color="#ff8a75" />
+                                    <stop offset="100%" stop-color="#ff6d5a" stop-opacity="0" />
+                                </radialGradient>
+                                <radialGradient id="triggerOrbGrad" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#ffffff" />
+                                    <stop offset="50%" stop-color="#fbbf24" />
+                                    <stop offset="100%" stop-color="#ff6d5a" stop-opacity="0" />
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Incoming Request Pulse (left of Webhook) -->
+                            <g id="incomingTrigger" opacity="0">
+                                <line x1="12" y1="136" x2="58" y2="136" stroke="#ff6d5a" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round" />
+                                <polygon points="56,131 64,136 56,141" fill="#ff6d5a" />
+                                <circle id="incomingOrb" cx="14" cy="136" r="8" fill="url(#triggerOrbGrad)" filter="url(#glowOrb)" />
+                                <circle id="incomingOrbCore" cx="14" cy="136" r="3" fill="#ffffff" />
+                                <text x="14" y="118" fill="#ffb4a8" font-size="12" font-weight="600" font-family="ui-sans-serif, system-ui, sans-serif">POST</text>
+                            </g>
+
+                            <!-- CONNECTION 1: Webhook -> Process Data -->
+                            <g id="conn1Group">
+                                <path id="conn1Base" class="conn-base" d="M 255 136 L 336 136" fill="none" stroke="#4a4f61" stroke-width="2.5" stroke-linecap="round" />
+                                <path id="conn1Flow" d="M 255 136 L 336 136" fill="none" stroke="#ff8a75" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round" opacity="0" />
+                                <g id="conn1Chevrons" opacity="0" fill="none" stroke="#ffd2c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline id="conn1ChevA" points="0,-4 4,0 0,4" />
+                                    <polyline id="conn1ChevB" points="0,-4 4,0 0,4" />
+                                </g>
+                                <polygon id="conn1Arrow" class="conn-arrow" points="333,130.5 343,136 333,141.5" fill="#4a4f61" />
+                                <g id="conn1Pulse" opacity="0">
+                                    <circle cx="0" cy="0" r="10" fill="url(#orbGrad)" filter="url(#glowOrb)" />
+                                    <circle cx="0" cy="0" r="3.5" fill="#ffffff" />
+                                </g>
+                                <g id="conn1ItemBadge" class="item-badge" opacity="0">
+                                    <rect x="273" y="108" width="54" height="20" rx="10" fill="#183629" stroke="#22c55e" stroke-width="1" />
+                                    <text x="300" y="122" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="600" font-family="ui-sans-serif, system-ui, sans-serif">1 item</text>
+                                </g>
+                            </g>
+
+                            <!-- CONNECTION 2: Process Data -> Response -->
+                            <g id="conn2Group">
+                                <path id="conn2Base" class="conn-base" d="M 535 136 L 616 136" fill="none" stroke="#4a4f61" stroke-width="2.5" stroke-linecap="round" />
+                                <path id="conn2Flow" d="M 535 136 L 616 136" fill="none" stroke="#ff8a75" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round" opacity="0" />
+                                <g id="conn2Chevrons" opacity="0" fill="none" stroke="#ffd2c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline id="conn2ChevA" points="0,-4 4,0 0,4" />
+                                    <polyline id="conn2ChevB" points="0,-4 4,0 0,4" />
+                                </g>
+                                <polygon id="conn2Arrow" class="conn-arrow" points="613,130.5 623,136 613,141.5" fill="#4a4f61" />
+                                <g id="conn2Pulse" opacity="0">
+                                    <circle cx="0" cy="0" r="10" fill="url(#orbGrad)" filter="url(#glowOrb)" />
+                                    <circle cx="0" cy="0" r="3.5" fill="#ffffff" />
+                                </g>
+                                <g id="conn2ItemBadge" class="item-badge" opacity="0">
+                                    <rect x="553" y="108" width="54" height="20" rx="10" fill="#183629" stroke="#22c55e" stroke-width="1" />
+                                    <text x="580" y="122" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="600" font-family="ui-sans-serif, system-ui, sans-serif">1 item</text>
+                                </g>
+                            </g>
+
+                            <!-- NODE 1: Webhook -->
+                            <g id="nodeWebhook">
+                                <rect id="nodeWebhookRect" class="node-rect" x="65" y="88" width="190" height="96" rx="12" fill="#262934" stroke="#3f4354" stroke-width="2" />
+                                <path d="M 65 100 Q 65 88 77 88 L 81 88 L 81 184 L 77 184 Q 65 184 65 172 Z" fill="#ff6d5a" opacity="0.9" />
+                                <g transform="translate(50, 124)">
+                                    <circle cx="12" cy="12" r="11" fill="#262934" stroke="#ff6d5a" stroke-width="1.6" />
+                                    <path d="M13 5L7.5 13H12L11 19L16.5 11H12L13 5Z" fill="#ff6d5a" />
+                                </g>
+                                <rect x="93" y="110" width="44" height="44" rx="10" fill="#ff6d5a" fill-opacity="0.16" stroke="#ff6d5a" stroke-opacity="0.45" stroke-width="1.2" />
+                                <g transform="translate(103, 120)" fill="none" stroke="#ff6d5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2" />
+                                    <path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06" />
+                                    <path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8" />
+                                </g>
+                                <text x="148" y="129" fill="#f3f4f6" font-size="15" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif">Webhook</text>
+                                <text x="148" y="149" fill="#9ca3af" font-size="12" font-weight="500" font-family="ui-sans-serif, system-ui, sans-serif">POST • Trigger</text>
+                                <circle id="portWebhookOut" cx="255" cy="136" r="5.5" fill="#262934" stroke="#6b7280" stroke-width="2" />
+                                <g id="nodeWebhookSpinner" opacity="0" transform="translate(232, 102)">
+                                    <circle cx="0" cy="0" r="8" fill="none" stroke="#ff6d5a" stroke-opacity="0.25" stroke-width="2.5" />
+                                    <path class="exec-spinner" d="M 0 -8 A 8 8 0 0 1 8 0" fill="none" stroke="#ff6d5a" stroke-width="2.5" stroke-linecap="round" />
+                                </g>
+                                <g id="nodeWebhookCheck" class="success-badge" opacity="0" transform="translate(232, 102)">
+                                    <circle cx="0" cy="0" r="9.5" fill="#22c55e" />
+                                    <polyline points="-4,0.2 -1.2,3 4.2,-2.8" fill="none" stroke="#0b1f13" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                                </g>
+                            </g>
+
+                            <!-- NODE 2: Process Data -->
+                            <g id="nodeProcess">
+                                <rect id="nodeProcessRect" class="node-rect" x="345" y="88" width="190" height="96" rx="12" fill="#262934" stroke="#3f4354" stroke-width="2" />
+                                <rect x="363" y="110" width="44" height="44" rx="10" fill="#38bdf8" fill-opacity="0.15" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2" />
+                                <g transform="translate(373, 120)" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="8 6 2 12 8 18" />
+                                    <polyline points="16 6 22 12 16 18" />
+                                    <line x1="14" y1="4" x2="10" y2="20" />
+                                </g>
+                                <text x="418" y="129" fill="#f3f4f6" font-size="15" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif">Process Data</text>
+                                <text x="418" y="149" fill="#9ca3af" font-size="12" font-weight="500" font-family="ui-sans-serif, system-ui, sans-serif">Transform</text>
+                                <circle id="portProcessIn" cx="345" cy="136" r="5.5" fill="#262934" stroke="#6b7280" stroke-width="2" />
+                                <circle id="portProcessOut" cx="535" cy="136" r="5.5" fill="#262934" stroke="#6b7280" stroke-width="2" />
+                                <g id="nodeProcessSpinner" opacity="0" transform="translate(514, 102)">
+                                    <circle cx="0" cy="0" r="8" fill="none" stroke="#ff6d5a" stroke-opacity="0.25" stroke-width="2.5" />
+                                    <path class="exec-spinner" d="M 0 -8 A 8 8 0 0 1 8 0" fill="none" stroke="#ff6d5a" stroke-width="2.5" stroke-linecap="round" />
+                                </g>
+                                <g id="nodeProcessCheck" class="success-badge" opacity="0" transform="translate(514, 102)">
+                                    <circle cx="0" cy="0" r="9.5" fill="#22c55e" />
+                                    <polyline points="-4,0.2 -1.2,3 4.2,-2.8" fill="none" stroke="#0b1f13" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                                </g>
+                            </g>
+
+                            <!-- NODE 3: Response -->
+                            <g id="nodeResponse">
+                                <rect id="nodeResponseRect" class="node-rect" x="625" y="88" width="190" height="96" rx="12" fill="#262934" stroke="#3f4354" stroke-width="2" />
+                                <rect x="643" y="110" width="44" height="44" rx="10" fill="#a855f7" fill-opacity="0.16" stroke="#a855f7" stroke-opacity="0.45" stroke-width="1.2" />
+                                <g transform="translate(653, 120)" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="22" y1="2" x2="11" y2="13" />
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                                </g>
+                                <text x="698" y="129" fill="#f3f4f6" font-size="15" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif">Response</text>
+                                <text x="698" y="149" fill="#9ca3af" font-size="12" font-weight="500" font-family="ui-sans-serif, system-ui, sans-serif">200 OK</text>
+                                <circle id="portResponseIn" cx="625" cy="136" r="5.5" fill="#262934" stroke="#6b7280" stroke-width="2" />
+                                <g id="nodeResponseSpinner" opacity="0" transform="translate(794, 102)">
+                                    <circle cx="0" cy="0" r="8" fill="none" stroke="#ff6d5a" stroke-opacity="0.25" stroke-width="2.5" />
+                                    <path class="exec-spinner" d="M 0 -8 A 8 8 0 0 1 8 0" fill="none" stroke="#ff6d5a" stroke-width="2.5" stroke-linecap="round" />
+                                </g>
+                                <g id="nodeResponseCheck" class="success-badge" opacity="0" transform="translate(794, 102)">
+                                    <circle cx="0" cy="0" r="9.5" fill="#22c55e" />
+                                    <polyline points="-4,0.2 -1.2,3 4.2,-2.8" fill="none" stroke="#0b1f13" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                                </g>
+                            </g>
+
+                            <!-- Canvas Controls (Bottom-Left) -->
+                            <g transform="translate(18, 226)">
+                                <rect x="0" y="0" width="96" height="28" rx="6" fill="#22242e" stroke="#323544" stroke-width="1" />
+                                <text x="16" y="18" fill="#9ea3b8" font-size="12" font-weight="600" font-family="ui-sans-serif, system-ui, sans-serif">−</text>
+                                <text x="48" y="18" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="500" font-family="ui-sans-serif, system-ui, sans-serif">100%</text>
+                                <text x="80" y="18" fill="#9ea3b8" font-size="12" font-weight="600" font-family="ui-sans-serif, system-ui, sans-serif">+</text>
+                            </g>
+
+                            <!-- Bottom Action Indicator -->
+                            <g transform="translate(362, 224)">
+                                <rect id="bottomActionPill" x="0" y="0" width="156" height="30" rx="8" fill="#22242e" stroke="#363949" stroke-width="1.2" />
+                                <text id="bottomActionText" x="78" y="19" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="600" font-family="ui-sans-serif, system-ui, sans-serif">Listening for event</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. O que é o n8n & Como utilizo -->
+            <section class="glass-panel" aria-label="Sobre o n8n e uso prático">
+                <h2 class="section-heading">O que é o <span>n8n</span> e como utilizo</h2>
+                <p class="intro-text">
+                    O <strong>n8n</strong> é uma plataforma <em>fair-code</em> de automação e orquestração de workflows orientada a eventos. Ele permite conectar APIs REST, bancos de dados, mensageria (WhatsApp/Telegram), planilhas e modelos de IA de forma visual, com liberdade total para escrever código customizado em <strong>JavaScript</strong> e integrar microserviços em <strong>Python</strong>. Com formação intensiva de <strong>77,5h em Automação com IA &amp; n8n</strong>, aplico três pilares nos meus projetos:
+                </p>
+
+                <div class="topic-tabs" id="topicTabs">
+                    <button type="button" class="topic-tab active" onclick="selectTopic('events', this)">
+                        <span class="tab-num">01</span>
+                        <span class="tab-label">Webhooks &amp; Zero Polling</span>
+                    </button>
+                    <button type="button" class="topic-tab" onclick="selectTopic('datatables', this)">
+                        <span class="tab-num">02</span>
+                        <span class="tab-label">Data Tables &amp; Sub-workflows</span>
+                    </button>
+                    <button type="button" class="topic-tab" onclick="selectTopic('ai_workers', this)">
+                        <span class="tab-num">03</span>
+                        <span class="tab-label">Agentes IA &amp; Workers Python</span>
+                    </button>
+                </div>
+
+                <div id="topicDetailContainer"></div>
+            </section>
+
+            <!-- 3. Projetos & Repositórios -->
+            <section aria-label="Repositórios de automação e chatbots">
+                <h2 class="section-heading">Repositórios de <span>Automação &amp; Chatbots</span></h2>
+                <p class="section-sub">Projetos reais onde aplico automação orientada a eventos, controle de estado, integração de APIs e atendimento em mensageria.</p>
+
+                <div class="repos-grid">
+                    <!-- Card 1: Leilão Mercúrio -->
+                    <article class="repo-card">
+                        <span class="repo-badge amber">N8N • WAHA • DATA TABLES • EXCEL</span>
+                        <h3>Leilão Mercúrio (WhatsApp)</h3>
+                        <p>Automação completa de leilões de cartas por enquete no WhatsApp usando n8n + WAHA, rodando múltiplos leilões simultâneos no mesmo grupo sem risco de bloqueio.</p>
+                        <ul class="repo-highlights">
+                            <li><strong>Zero Polling:</strong> votos recebidos passivamente via webhook <code>poll.vote</code>.</li>
+                            <li><strong>Regras &amp; Auditoria:</strong> histórico de lances retirados e arremate imediato no valor máximo.</li>
+                            <li><strong>Exportação &amp; Anti-Ban:</strong> gera ranking <code>.xlsx</code> no Google Drive e aplica delay de 3s antes de avisar o vencedor.</li>
+                        </ul>
+                        <div class="repo-actions">
+                            <span class="private-pill">Workflow Comercial (Repo Privado)</span>
+                            <a href="https://github.com/MATHEUSele" target="_blank" class="repo-link">
+                                <span>Perfil GitHub</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Zeus NASA -> Sheets -->
+                    <article class="repo-card">
+                        <span class="repo-badge">N8N WORKFLOW • NASA API • GOOGLE SHEETS</span>
+                        <h3>Zeus — Explosões Solares (NASA)</h3>
+                        <p>Workflow em n8n que consulta automaticamente a API oficial da NASA, extrai a classe, data e detalhes das erupções solares e alimenta uma planilha Google Sheets de forma autônoma.</p>
+                        <ul class="repo-highlights">
+                            <li><strong>Integração REST + Credenciais:</strong> consumo autenticado da API da NASA.</li>
+                            <li><strong>Transformação de Payload:</strong> filtragem de classe e normalização de datas.</li>
+                            <li><strong>Pipeline Zero Toque:</strong> atualização automática no Google Sheets.</li>
+                        </ul>
+                        <div class="repo-actions">
+                            <a href="https://github.com/MATHEUSele/explo-es-solares-n8n-zeus" target="_blank" class="repo-link">
+                                <span>Ver Repositório</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Chatbot WhatsApp -->
+                    <article class="repo-card">
+                        <span class="repo-badge green">WHATSAPP • AUTOMAÇÃO 24/7 • NODE.JS</span>
+                        <h3>Chatbot WhatsApp 24/7</h3>
+                        <p>Bot desenvolvido em Node.js para automatizar o atendimento inicial no WhatsApp, responder dúvidas frequentes, enviar localização e coletar solicitações para atendentes humanos.</p>
+                        <ul class="repo-highlights">
+                            <li><strong>Menu Interativo:</strong> respostas instantâneas por palavras-chave e opções numéricas.</li>
+                            <li><strong>Persistência Local:</strong> histórico de conversas estruturado em banco local.</li>
+                            <li><strong>Transbordo Humano:</strong> encaminhamento organizado mantendo o cliente atendido 24/7.</li>
+                        </ul>
+                        <div class="repo-actions">
+                            <a href="https://github.com/MATHEUSele/chatbot-project" target="_blank" class="repo-link">
+                                <span>Ver Repositório</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </a>
+                            <a href="whatsapp.html" class="repo-link green">
+                                <span>Testar Simulador</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // 1. Animação sincronizada do Workflow n8n
+        const CYCLE_MS = 9100;
+        let startTime = performance.now();
+
+        const statusPill = document.getElementById('workflowStatusPill');
+        const statusText = document.getElementById('workflowStatusText');
+        const bottomActionPill = document.getElementById('bottomActionPill');
+        const bottomActionText = document.getElementById('bottomActionText');
+
+        const incomingTrigger = document.getElementById('incomingTrigger');
+        const incomingOrb = document.getElementById('incomingOrb');
+        const incomingOrbCore = document.getElementById('incomingOrbCore');
+
+        const nodes = {
+            webhook: {
+                rect: document.getElementById('nodeWebhookRect'),
+                spinner: document.getElementById('nodeWebhookSpinner'),
+                check: document.getElementById('nodeWebhookCheck'),
+                portOut: document.getElementById('portWebhookOut')
+            },
+            process: {
+                rect: document.getElementById('nodeProcessRect'),
+                spinner: document.getElementById('nodeProcessSpinner'),
+                check: document.getElementById('nodeProcessCheck'),
+                portIn: document.getElementById('portProcessIn'),
+                portOut: document.getElementById('portProcessOut')
+            },
+            response: {
+                rect: document.getElementById('nodeResponseRect'),
+                spinner: document.getElementById('nodeResponseSpinner'),
+                check: document.getElementById('nodeResponseCheck'),
+                portIn: document.getElementById('portResponseIn')
+            }
+        };
+
+        const conns = {
+            c1: {
+                base: document.getElementById('conn1Base'),
+                flow: document.getElementById('conn1Flow'),
+                chevrons: document.getElementById('conn1Chevrons'),
+                chevA: document.getElementById('conn1ChevA'),
+                chevB: document.getElementById('conn1ChevB'),
+                arrow: document.getElementById('conn1Arrow'),
+                pulse: document.getElementById('conn1Pulse'),
+                badge: document.getElementById('conn1ItemBadge'),
+                x1: 255,
+                x2: 345
+            },
+            c2: {
+                base: document.getElementById('conn2Base'),
+                flow: document.getElementById('conn2Flow'),
+                chevrons: document.getElementById('conn2Chevrons'),
+                chevA: document.getElementById('conn2ChevA'),
+                chevB: document.getElementById('conn2ChevB'),
+                arrow: document.getElementById('conn2Arrow'),
+                pulse: document.getElementById('conn2Pulse'),
+                badge: document.getElementById('conn2ItemBadge'),
+                x1: 535,
+                x2: 625
+            }
+        };
+
+        function setNodeState(n, state) {
+            if (state === 'idle') {
+                n.rect.setAttribute('fill', '#262934');
+                n.rect.setAttribute('stroke', '#3f4354');
+                n.rect.setAttribute('stroke-width', '2');
+                n.rect.removeAttribute('filter');
+                n.spinner.setAttribute('opacity', '0');
+                n.check.setAttribute('opacity', '0');
+                if (n.portIn) n.portIn.setAttribute('stroke', '#6b7280');
+                if (n.portOut) n.portOut.setAttribute('stroke', '#6b7280');
+            } else if (state === 'active') {
+                n.rect.setAttribute('fill', '#2d2630');
+                n.rect.setAttribute('stroke', '#ff6d5a');
+                n.rect.setAttribute('stroke-width', '2.5');
+                n.rect.setAttribute('filter', 'url(#glowActive)');
+                n.spinner.setAttribute('opacity', '1');
+                n.check.setAttribute('opacity', '0');
+                if (n.portIn) n.portIn.setAttribute('stroke', '#ff6d5a');
+                if (n.portOut) n.portOut.setAttribute('stroke', '#ff6d5a');
+            } else if (state === 'success') {
+                n.rect.setAttribute('fill', '#163226');
+                n.rect.setAttribute('stroke', '#22c55e');
+                n.rect.setAttribute('stroke-width', '2.5');
+                n.rect.setAttribute('filter', 'url(#glowSuccess)');
+                n.spinner.setAttribute('opacity', '0');
+                n.check.setAttribute('opacity', '1');
+                if (n.portIn) n.portIn.setAttribute('stroke', '#22c55e');
+                if (n.portOut) n.portOut.setAttribute('stroke', '#22c55e');
+            }
+        }
+
+        function setConnState(c, state, progress, timeSec) {
+            if (state === 'idle') {
+                c.base.setAttribute('stroke', '#4a4f61');
+                c.arrow.setAttribute('fill', '#4a4f61');
+                c.flow.setAttribute('opacity', '0');
+                c.chevrons.setAttribute('opacity', '0');
+                c.pulse.setAttribute('opacity', '0');
+                c.badge.setAttribute('opacity', '0');
+            } else if (state === 'transfer') {
+                const x = c.x1 + (c.x2 - c.x1) * progress;
+                const dashOffset = -(timeSec * 85) % 16;
+                c.base.setAttribute('stroke', '#ff6d5a');
+                c.arrow.setAttribute('fill', '#ff6d5a');
+                c.flow.setAttribute('opacity', '0.95');
+                c.flow.setAttribute('stroke-dashoffset', dashOffset.toFixed(1));
+
+                const chevProgressA = (progress * 1.4) % 1;
+                const chevProgressB = (progress * 1.4 + 0.5) % 1;
+                const cxA = c.x1 + 10 + (c.x2 - c.x1 - 24) * chevProgressA;
+                const cxB = c.x1 + 10 + (c.x2 - c.x1 - 24) * chevProgressB;
+                c.chevA.setAttribute('transform', `translate(${cxA.toFixed(1)}, 136)`);
+                c.chevB.setAttribute('transform', `translate(${cxB.toFixed(1)}, 136)`);
+                c.chevrons.setAttribute('opacity', '0.95');
+
+                c.pulse.setAttribute('opacity', '1');
+                c.pulse.setAttribute('transform', `translate(${x.toFixed(1)}, 136)`);
+                c.badge.setAttribute('opacity', '0');
+            } else if (state === 'done') {
+                c.base.setAttribute('stroke', '#22c55e');
+                c.arrow.setAttribute('fill', '#22c55e');
+                c.flow.setAttribute('opacity', '0');
+                c.chevrons.setAttribute('opacity', '0');
+                c.pulse.setAttribute('opacity', '0');
+                c.badge.setAttribute('opacity', '1');
+            }
+        }
+
+        function setHeaderState(mode) {
+            if (mode === 'idle') {
+                statusPill.className = 'status-pill';
+                statusText.textContent = 'Idle';
+                bottomActionPill.setAttribute('fill', '#22242e');
+                bottomActionPill.setAttribute('stroke', '#363949');
+                bottomActionText.setAttribute('fill', '#cbd5e1');
+                bottomActionText.textContent = 'Listening for event';
+            } else if (mode === 'running') {
+                statusPill.className = 'status-pill running';
+                statusText.textContent = 'Executando...';
+                bottomActionPill.setAttribute('fill', '#332024');
+                bottomActionPill.setAttribute('stroke', '#ff6d5a');
+                bottomActionText.setAttribute('fill', '#ffb4a8');
+                bottomActionText.textContent = 'Running workflow';
+            } else if (mode === 'success') {
+                statusPill.className = 'status-pill success';
+                statusText.textContent = '✓ Workflow executado';
+                bottomActionPill.setAttribute('fill', '#143324');
+                bottomActionPill.setAttribute('stroke', '#22c55e');
+                bottomActionText.setAttribute('fill', '#4ade80');
+                bottomActionText.textContent = '✓ Execution succeeded';
+            }
+        }
+
+        function easeInOut(t) {
+            return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        }
+
+        function restartWorkflow() {
+            startTime = performance.now();
+        }
+
+        function tick(now) {
+            const elapsed = (now - startTime) % CYCLE_MS;
+            const sec = elapsed / 1000;
+
+            if (sec < 0.45) {
+                const p = easeInOut(sec / 0.45);
+                const ox = 14 + 48 * p;
+                incomingTrigger.setAttribute('opacity', '1');
+                incomingOrb.setAttribute('cx', ox.toFixed(1));
+                incomingOrbCore.setAttribute('cx', ox.toFixed(1));
+                setHeaderState('running');
+                setNodeState(nodes.webhook, 'idle');
+                setNodeState(nodes.process, 'idle');
+                setNodeState(nodes.response, 'idle');
+                setConnState(conns.c1, 'idle', 0, sec);
+                setConnState(conns.c2, 'idle', 0, sec);
+            } else if (sec < 1.75) {
+                incomingTrigger.setAttribute('opacity', '0');
+                setHeaderState('running');
+                setNodeState(nodes.webhook, 'active');
+                setNodeState(nodes.process, 'idle');
+                setNodeState(nodes.response, 'idle');
+                setConnState(conns.c1, 'idle', 0, sec);
+                setConnState(conns.c2, 'idle', 0, sec);
+            } else if (sec < 2.85) {
+                const p = easeInOut((sec - 1.75) / 1.10);
+                incomingTrigger.setAttribute('opacity', '0');
+                setHeaderState('running');
+                setNodeState(nodes.webhook, 'success');
+                setNodeState(nodes.process, 'idle');
+                setNodeState(nodes.response, 'idle');
+                setConnState(conns.c1, 'transfer', p, sec);
+                setConnState(conns.c2, 'idle', 0, sec);
+            } else if (sec < 4.15) {
+                incomingTrigger.setAttribute('opacity', '0');
+                setHeaderState('running');
+                setNodeState(nodes.webhook, 'success');
+                setNodeState(nodes.process, 'active');
+                setNodeState(nodes.response, 'idle');
+                setConnState(conns.c1, 'done', 1, sec);
+                setConnState(conns.c2, 'idle', 0, sec);
+            } else if (sec < 5.25) {
+                const p = easeInOut((sec - 4.15) / 1.10);
+                incomingTrigger.setAttribute('opacity', '0');
+                setHeaderState('running');
+                setNodeState(nodes.webhook, 'success');
+                setNodeState(nodes.process, 'success');
+                setNodeState(nodes.response, 'idle');
+                setConnState(conns.c1, 'done', 1, sec);
+                setConnState(conns.c2, 'transfer', p, sec);
+            } else if (sec < 6.50) {
+                incomingTrigger.setAttribute('opacity', '0');
+                setHeaderState('running');
+                setNodeState(nodes.webhook, 'success');
+                setNodeState(nodes.process, 'success');
+                setNodeState(nodes.response, 'active');
+                setConnState(conns.c1, 'done', 1, sec);
+                setConnState(conns.c2, 'done', 1, sec);
+            } else if (sec < 8.60) {
+                incomingTrigger.setAttribute('opacity', '0');
+                setHeaderState('success');
+                setNodeState(nodes.webhook, 'success');
+                setNodeState(nodes.process, 'success');
+                setNodeState(nodes.response, 'success');
+                setConnState(conns.c1, 'done', 1, sec);
+                setConnState(conns.c2, 'done', 1, sec);
+            } else {
+                incomingTrigger.setAttribute('opacity', '0');
+                setHeaderState('idle');
+                setNodeState(nodes.webhook, 'idle');
+                setNodeState(nodes.process, 'idle');
+                setNodeState(nodes.response, 'idle');
+                setConnState(conns.c1, 'idle', 0, sec);
+                setConnState(conns.c2, 'idle', 0, sec);
+            }
+
+            requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+
+        // 2. Conteúdo interativo dos pilares de uso no n8n
+        const topics = {
+            events: {
+                title: "01 — Arquitetura Orientada a Eventos (Webhooks & Zero Polling)",
+                text: "Em vez de ficar consultando APIs externas repetidamente (o que gera latência e risco de bloqueio), configuro fluxos reativos que acordam apenas quando o evento acontece via <strong>Webhook Trigger</strong>.",
+                bullets: [
+                    "<strong>Recepção Passiva:</strong> Payloads <code>POST</code> recebidos instantaneamente de serviços como WAHA, WhatsApp ou sistemas web.",
+                    "<strong>Proteção Anti-Ban & Rate Limit:</strong> Uso de nós <code>Wait</code> e filas para espaçar envios automáticos.",
+                    "<strong>Resposta Síncrona:</strong> Retorno rápido ao chamador com <code>Respond to Webhook</code> após validar o payload."
+                ],
+                fileName: "n8n_webhook_handler.js",
+                code: `// Node Code (JavaScript) — Normalização e validação do evento Webhook
+const event = $input.first().json.body;
+
+if (!event || !event.pollId || !event.voter) {
+  return [{ json: { valid: false, reason: "Payload incompleto" } }];
+}
+
+return [{
+  json: {
+    valid: true,
+    pollId: event.pollId,
+    voter: event.voter,
+    bidValue: Number(event.selectedOption || 0),
+    receivedAt: new Date().toISOString()
+  }
+}];`
+            },
+            datatables: {
+                title: "02 — Persistência com Data Tables & Sub-workflows Modulares",
+                text: "Para fluxos complexos e simultâneos (como múltiplos leilões no mesmo grupo), separo responsabilidades entre workflows principais e <strong>Sub-workflows</strong> apoiados por <strong>Data Tables</strong> nativas.",
+                bullets: [
+                    "<strong>Controle de Estado & Idempotência:</strong> Cada registro mantém status (<code>aberto</code>, <code>retirado</code>, <code>encerrado</code>) evitando duplicidade.",
+                    "<strong>Auditoria Completa:</strong> Trocas ou remoções de voto marcam o lance anterior com timestamp em vez de apagar o histórico.",
+                    "<strong>Agendamento Leve:</strong> <code>Schedule Trigger</code> verifica apenas a tabela local para encerrar processos expirados."
+                ],
+                fileName: "n8n_subworkflow_contract.json",
+                code: `{
+  "workflow": "Sub-workflow: Encerrar Leilao e Exportar Ranking",
+  "trigger": "Execute Workflow Trigger",
+  "input": {
+    "pollId": "{{ $json.pollId }}",
+    "motivo": "valorMaximo | expirado"
+  },
+  "steps": [
+    "1. Travar status='encerrado' na Data Table",
+    "2. Ordenar lances ativos por maior valor + menor timestamp",
+    "3. Gerar planilha .xlsx e enviar ao Google Drive",
+    "4. Notificar grupo e aguardar 3s antes da DM ao vencedor"
+  ]
+}`
+            },
+            ai_workers: {
+                title: "03 — Orquestração de Agentes IA & Workers Python",
+                text: "O n8n atua como maestro conectando canais de comunicação e APIs aos modelos de linguagem (<strong>Google Gemini</strong> / <strong>Ollama</strong>) e a endpoints em <strong>Python (FastAPI)</strong> para processamento pesado.",
+                bullets: [
+                    "<strong>Extração & Transformação:</strong> Consultas periódicas a APIs (ex.: NASA API) com gravação direta em Google Sheets ou bancos SQL.",
+                    "<strong>Roteamento Semântico com LLMs:</strong> Classificação da intenção do usuário em JSON antes de acionar ferramentas externas.",
+                    "<strong>Microserviços Híbridos:</strong> Tarefas de RAG, embeddings e Pandas rodam no Python e devolvem JSON limpo ao n8n."
+                ],
+                fileName: "n8n_http_python_worker.json",
+                code: `{
+  "node": "HTTP Request -> Python FastAPI Worker",
+  "method": "POST",
+  "url": "https://api.exemplo.internal/v1/rag/query",
+  "body": {
+    "query": "{{ $json.userMessage }}",
+    "channel": "whatsapp",
+    "top_k": 4
+  },
+  "response_handling": "Encaminha {{ $json.answer }} para o node de resposta"
+}`
+            }
+        };
+
+        const detailContainer = document.getElementById('topicDetailContainer');
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        function copyCode(btn) {
+            const pre = btn.closest('.code-wrapper').querySelector('pre');
+            navigator.clipboard.writeText(pre.innerText).then(() => {
+                const orig = btn.innerText;
+                btn.innerText = "Copiado ✓";
+                setTimeout(() => { btn.innerText = orig; }, 1600);
+            });
+        }
+
+        function selectTopic(key, btnEl) {
+            const t = topics[key];
+            if (!t) return;
+
+            document.querySelectorAll('.topic-tab').forEach(el => el.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+
+            const bulletsHtml = t.bullets.map(b => `<li>${b}</li>`).join('');
+            detailContainer.innerHTML = `
+                <div class="topic-detail-card">
+                    <h3>${t.title}</h3>
+                    <p>${t.text}</p>
+                    <ul>${bulletsHtml}</ul>
+                    <div class="code-wrapper">
+                        <div class="code-header">
+                            <span>${t.fileName}</span>
+                            <button type="button" class="copy-code-btn" onclick="copyCode(this)">Copiar</button>
+                        </div>
+                        <pre><code>${escapeHtml(t.code)}</code></pre>
+                    </div>
+                </div>
+            `;
+        }
+
+        selectTopic('events', document.querySelector('.topic-tab'));
+    </script>
+</body>
+</html>
