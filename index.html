@@ -673,6 +673,16 @@
             box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(245, 158, 11, 0.35) !important;
         }
 
+        .skills-card:hover {
+            border-color: #818cf8 !important;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(99, 102, 241, 0.35) !important;
+        }
+
+        .hermes-card:hover {
+            border-color: #22d3ee !important;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(6, 182, 212, 0.35) !important;
+        }
+
         .projeto-card h3 {
             font-size: 1.5rem;
             margin-bottom: 15px;
@@ -1097,7 +1107,7 @@
     <div class="hero-content reveal">
         <span class="tagline" id="typewriter"></span>
         <h1 data-i18n="hero.title">AI Developer & <br>Automation Specialist</h1>
-        <p data-i18n="hero.desc">Information Systems student (UFPB) and intern at Petrobras. I build scalable smart solutions with <span class="hero-accent">RAG Architecture, LangChain & LLM Chatbots</span>, combined with Backend & Process Automation.</p>
+        <p data-i18n="hero.desc">Information Systems student (UFPB) and member of Projeto Simba (Petrobras). I build scalable AI solutions with <span class="hero-accent">Hybrid RAG, Local LLMs (Ollama) &amp; AI Agents</span>, combined with Backend &amp; Process Automation.</p>
         <a href="#projetos" class="btn-primary hover-target" data-i18n="hero.btn">Explore Projects</a>
     </div>
 </section>
@@ -1366,13 +1376,13 @@
                 </div>
                 <div class="sobre-card">
                     <p data-i18n="about.text1">
-                        I am an Information Systems student at UFPB and an AI Developer & Automation Specialist focused on Backend, LLMOps, and Intelligent Process Automation.
+                        Information Systems student at UFPB and member of Projeto Simba (Petrobras), focused on AI Engineering, Backend Architecture, and Process Automation.
                     </p>
                     <p data-i18n="about.text2">
-                        I have advanced practical experience with Python, building RAG (Retrieval-Augmented Generation) architectures, LangChain & LLM Chatbots, and workflow automation using n8n.
+                        I build production-ready RAG architectures (hybrid retrieval, BM25, embeddings, Contextual Retrieval), local LLM agents with Ollama, standardized AI engineering plugins (Dev Previsível), and workflow automations with n8n.
                     </p>
                     <p data-i18n="about.text3">
-                        Currently interning at Petrobras, I constantly seek to apply modern technologies and scalable architectures (Node.js, Java, Docker, MySQL) to optimize operational workflows and solve complex problems.
+                        Hands-on experience delivering full-stack platforms and containerized services using Python, FastAPI, TypeScript, Next.js, Node.js, Java (Spring Boot), PostgreSQL, MySQL, Redis, and Docker.
                     </p>
                 </div>
             </div>
@@ -1381,17 +1391,23 @@
                     <h3 style="margin-bottom: 20px;" data-i18n="skills.title">Tech Stack</h3>
                     <div class="skills">
                         <span class="skill-tag"><i class="devicon-python-plain"></i> Python</span>
+                        <span class="skill-tag"><i class="devicon-fastapi-plain"></i> FastAPI</span>
                         <span class="skill-tag">RAG Architecture</span>
                         <span class="skill-tag">LangChain & LLMs</span>
+                        <span class="skill-tag">Ollama & Local LLMs</span>
                         <span class="skill-tag">n8n</span>
+                        <span class="skill-tag"><i class="devicon-typescript-plain"></i> TypeScript</span>
+                        <span class="skill-tag"><i class="devicon-nextjs-plain"></i> Next.js</span>
                         <span class="skill-tag"><i class="devicon-nodejs-plain"></i> Node.js</span>
                         <span class="skill-tag"><i class="devicon-java-plain"></i> Java</span>
+                        <span class="skill-tag"><i class="devicon-spring-original"></i> Spring Boot</span>
                         <span class="skill-tag"><i class="devicon-docker-plain"></i> Docker</span>
+                        <span class="skill-tag"><i class="devicon-postgresql-plain"></i> PostgreSQL</span>
                         <span class="skill-tag"><i class="devicon-mysql-plain"></i> MySQL</span>
                         <span class="skill-tag"><i class="devicon-git-plain"></i> Git</span>
                         <span class="skill-tag"><i class="devicon-react-original"></i> React</span>
                         <span class="skill-tag"><i class="devicon-tailwindcss-original"></i> Tailwind CSS</span>
-                        <span class="skill-tag"><i class="devicon-spring-original"></i> Spring Boot</span>
+                        <span class="skill-tag"><i class="devicon-threejs-original"></i> Three.js</span>
                         <span class="skill-tag"><svg style="width: 14px; height: 14px; fill: currentColor;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg> <span data-i18n="skills.ai">LLM Chatbots & AI</span></span>
                     </div>
                 </div>
@@ -1529,6 +1545,9 @@
         <div class="projetos-grid">
             
             <div class="projeto-card reveal" style="transition-delay: 0.1s; background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.95)), url('images/whatsapp_background.jpg') center/cover no-repeat; border-color: rgba(37, 211, 102, 0.3);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+                    <span style="background: rgba(37, 211, 102, 0.15); color: #4ade80; border: 1px solid rgba(37, 211, 102, 0.35); padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;">NODE.JS • WHATSAPP AUTOMATION</span>
+                </div>
                 <h3 data-i18n="proj1.title">WhatsApp Node.js Chatbot</h3>
                 <p data-i18n="proj1.desc">A simple chatbot designed to automate initial customer interactions. Provides 24/7 support, directs to important information, and collects requests for human agents, increasing engagement and satisfaction.</p>
                 <div style="display: flex; gap: 20px; align-items: center; margin-top: auto; flex-wrap: wrap;">
@@ -1544,8 +1563,11 @@
             </div>
 
             <div class="projeto-card reveal" style="transition-delay: 0.2s; background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.95)), url('images/java_background.jpg') center/cover no-repeat; border-color: rgba(228, 56, 56, 0.3);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+                    <span style="background: rgba(228, 56, 56, 0.15); color: #f87171; border: 1px solid rgba(228, 56, 56, 0.35); padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;">JAVA • MVC • SERIALIZATION</span>
+                </div>
                 <h3 data-i18n="proj2.title">Java Academic System</h3>
-                <p data-i18n="proj2.desc">A college management system developed in Java. Allows full control over students, professors, courses, and classes, with features for registration, removal, querying, and grade management.</p>
+                <p data-i18n="proj2.desc">College management system built in Java using the MVC pattern and binary serialization persistence. Manages students, professors, courses, classes, enrollments, and weighted grade calculations.</p>
                 <a href="https://github.com/atividadesPLRian/Projeto-Final" class="projeto-link hover-target" target="_blank">
                     <span data-i18n="proj.link">View Repository</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -1553,15 +1575,18 @@
             </div>
 
             <div class="projeto-card reveal" style="transition-delay: 0.3s; background: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.9)), url('images/artemis_background.jpg') center/cover no-repeat; border-color: rgba(168, 85, 247, 0.3);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+                    <span style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.35); padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;">REACT • FASTAPI • OLLAMA • DOCKER</span>
+                </div>
                 <h3 data-i18n="proj3.title">Artemis 2.0 - Virtual AI Assistant</h3>
-                <p data-i18n="proj3.desc">Evolution of an AI project into a modern, high-performance virtual assistant. Rebuilt from scratch using React, Tailwind CSS, FastAPI, and Google Gemini via WebSockets for real-time interactions.</p>
+                <p data-i18n="proj3.desc">Modern virtual AI assistant rebuilt with MVC & microservices architecture: React, Vite, Tailwind CSS 4, and Zustand on the frontend, powered by FastAPI, async SQLite, local LLMs via Ollama, real-time SSE streaming, and Docker Compose.</p>
                 <div style="display: flex; gap: 20px; align-items: center; margin-top: auto;">
-                    <a href="https://github.com/MATHEUSele/Art-mis" class="projeto-link hover-target" target="_blank" style="margin-top: 0;">
+                    <a href="https://github.com/MATHEUSele/chat-estudos-Artemis" class="projeto-link hover-target" target="_blank" style="margin-top: 0;">
                         <span data-i18n="proj.link">View Repository</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                     </a>
                     <a href="artemis.html" class="projeto-link hover-target" style="margin-top: 0; color: #a855f7;">
-                        <span>Ver Imagens</span>
+                        <span data-i18n="proj3.gallery">3D Gallery</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
                     </a>
                 </div>
@@ -1569,12 +1594,40 @@
 
             <div class="projeto-card alvorada-card reveal" style="transition-delay: 0.4s; background: linear-gradient(rgba(15, 23, 42, 0.62), rgba(15, 23, 42, 0.92)), url('images/alvorada_background.jpg') center/cover no-repeat; border-color: rgba(245, 158, 11, 0.35);">
                 <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
-                    <span style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;">THREE.JS • WEBGL 3D</span>
+                    <span style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;">THREE.JS • BLENDER 5.3 • 40 GLB</span>
                 </div>
                 <h3 data-i18n="proj4.title">Santuário Cinzento - 3D Isometric ARPG</h3>
-                <p data-i18n="proj4.desc">A 3D isometric Action RPG running directly in the browser built with TypeScript, Vite, and Three.js. Features a smooth follow camera, procedural character animations, wall-sliding collision, and PC + Mobile controls via QR Code.</p>
+                <p data-i18n="proj4.desc">Browser-based 3D isometric Action RPG (Pre-Alpha v0.3) built with TypeScript, Vite, and Three.js at 60 fps. Features 40 custom Blender 5.3 GLB models, skeletal animation blending, Dawnblade powers, procedural dungeons, skeleton enemies, and PC + Mobile Wi-Fi QR controls.</p>
                 <div style="display: flex; gap: 20px; align-items: center; margin-top: auto; flex-wrap: wrap;">
                     <a href="https://github.com/MATHEUSele/game-alvorada" class="projeto-link hover-target" target="_blank" style="margin-top: 0; color: #fbbf24;">
+                        <span data-i18n="proj.link">View Repository</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="projeto-card skills-card reveal" style="transition-delay: 0.5s; background: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.93)), url('images/skills_background.jpg') center/cover no-repeat; border-color: rgba(99, 102, 241, 0.38);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+                    <span style="background: rgba(99, 102, 241, 0.16); color: #818cf8; border: 1px solid rgba(99, 102, 241, 0.35); padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;">PYTHON • AI AGENT PLUGIN • CI/CD</span>
+                </div>
+                <h3 data-i18n="proj5.title">Dev Previsível - AI Agent Plugin</h3>
+                <p data-i18n="proj5.desc">Context-engineering plugin in Python with deterministic rules, versioned technical templates, cross-session memory, and anti-bias code review skills compatible with Antigravity, Claude Code, and Cursor.</p>
+                <div style="display: flex; gap: 20px; align-items: center; margin-top: auto; flex-wrap: wrap;">
+                    <a href="https://github.com/MATHEUSele/skills" class="projeto-link hover-target" target="_blank" style="margin-top: 0; color: #818cf8;">
+                        <span data-i18n="proj.link">View Repository</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="projeto-card hermes-card reveal" style="transition-delay: 0.6s; background: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.93)), url('images/hermes_background.jpg') center/cover no-repeat; border-color: rgba(6, 182, 212, 0.38);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+                    <span style="background: rgba(6, 182, 212, 0.16); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.35); padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;">NEXT.JS 16 • TYPESCRIPT • PRISMA</span>
+                </div>
+                <h3 data-i18n="proj6.title">Sistema Hermes - Real-Time Ordering</h3>
+                <p data-i18n="proj6.desc">Multi-tenant restaurant automation ecosystem built with Next.js 16, TypeScript, Prisma, PostgreSQL, and NextAuth v5 RBAC, synchronizing QR digital menus, waiter terminals, Kitchen Display System (KDS), and admin analytics.</p>
+                <div style="display: flex; gap: 20px; align-items: center; margin-top: auto; flex-wrap: wrap;">
+                    <a href="https://github.com/MATHEUSele/restaurante-pedidos-sistema-hermes" class="projeto-link hover-target" target="_blank" style="margin-top: 0; color: #22d3ee;">
                         <span data-i18n="proj.link">View Repository</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                     </a>
@@ -1669,12 +1722,12 @@
             "nav.curriculum": "Curriculum",
             "nav.contact": "Contact",
             "hero.title": "AI Developer & <br>Automation Specialist",
-            "hero.desc": "Information Systems student (UFPB) and intern at Petrobras. I build scalable smart solutions with <span class='hero-accent'>RAG Architecture, LangChain & LLM Chatbots</span>, combined with Backend & Process Automation.",
+            "hero.desc": "Information Systems student (UFPB) and member of Projeto Simba (Petrobras). I build scalable AI solutions with <span class='hero-accent'>Hybrid RAG, Local LLMs (Ollama) &amp; AI Agents</span>, combined with Backend &amp; Process Automation.",
             "hero.btn": "Explore Projects",
             "about.title": "About <span>Me</span>",
-            "about.text1": "I am an Information Systems student at UFPB and an AI Developer & Automation Specialist focused on Backend, LLMOps, and Intelligent Process Automation.",
-            "about.text2": "I have advanced practical experience with Python, building RAG (Retrieval-Augmented Generation) architectures, LangChain & LLM Chatbots, and workflow automation using n8n.",
-            "about.text3": "Currently interning at Petrobras, I constantly seek to apply modern technologies and scalable architectures (Node.js, Java, Docker, MySQL) to optimize operational workflows and solve complex problems.",
+            "about.text1": "Information Systems student at UFPB and member of Projeto Simba (Petrobras), focused on AI Engineering, Backend Architecture, and Process Automation.",
+            "about.text2": "I build production-ready RAG architectures (hybrid retrieval, BM25, embeddings, Contextual Retrieval), local LLM agents with Ollama, standardized AI engineering plugins (Dev Previsível), and workflow automations with n8n.",
+            "about.text3": "Hands-on experience delivering full-stack platforms and containerized services using Python, FastAPI, TypeScript, Next.js, Node.js, Java (Spring Boot), PostgreSQL, MySQL, Redis, and Docker.",
             "skills.title": "Tech Stack",
             "skills.ai": "LLM Chatbots & AI",
             "projects.title": "Featured <span>Projects</span>",
@@ -1682,11 +1735,16 @@
             "proj1.desc": "A simple chatbot designed to automate initial customer interactions. Provides 24/7 support, directs to important information, and collects requests for human agents, increasing engagement and satisfaction.",
             "proj1.demo": "Test Chatbot",
             "proj2.title": "Java Academic System",
-            "proj2.desc": "A college management system developed in Java. Allows full control over students, professors, courses, and classes, with features for registration, removal, querying, and grade management.",
+            "proj2.desc": "College management system built in Java using the MVC pattern and binary serialization persistence. Manages students, professors, courses, classes, enrollments, and weighted grade calculations.",
             "proj3.title": "Artemis 2.0 - Virtual AI Assistant",
-            "proj3.desc": "Evolution of an AI project into a modern, high-performance virtual assistant. Rebuilt from scratch using React, Tailwind CSS, FastAPI, and Google Gemini via WebSockets for real-time interactions.",
+            "proj3.desc": "Modern virtual AI assistant rebuilt with MVC & microservices architecture: React, Vite, Tailwind CSS 4, and Zustand on the frontend, powered by FastAPI, async SQLite, local LLMs via Ollama, real-time SSE streaming, and Docker Compose.",
+            "proj3.gallery": "3D Gallery",
             "proj4.title": "Santuário Cinzento - 3D Isometric ARPG",
-            "proj4.desc": "A 3D isometric Action RPG running directly in the browser built with TypeScript, Vite, and Three.js. Features a smooth follow camera, procedural character animations, wall-sliding collision, and PC + Mobile controls via QR Code.",
+            "proj4.desc": "Browser-based 3D isometric Action RPG (Pre-Alpha v0.3) built with TypeScript, Vite, and Three.js at 60 fps. Features 40 custom Blender 5.3 GLB models, skeletal animation blending, Dawnblade powers, procedural dungeons, skeleton enemies, and PC + Mobile Wi-Fi QR controls.",
+            "proj5.title": "Dev Previsível - AI Agent Plugin",
+            "proj5.desc": "Context-engineering plugin in Python with deterministic rules, versioned technical templates, cross-session memory, and anti-bias code review skills compatible with Antigravity, Claude Code, and Cursor.",
+            "proj6.title": "Sistema Hermes - Real-Time Ordering",
+            "proj6.desc": "Multi-tenant restaurant automation ecosystem built with Next.js 16, TypeScript, Prisma, PostgreSQL, and NextAuth v5 RBAC, synchronizing QR digital menus, waiter terminals, Kitchen Display System (KDS), and admin analytics.",
             "proj.link": "View Repository",
             "modal.title": "Start Connection",
             "modal.desc": "Open to new opportunities in Data Science, Automation, or Data Engineering.",
@@ -1727,12 +1785,12 @@
             "nav.curriculum": "Currículo",
             "nav.contact": "Contato",
             "hero.title": "Desenvolvedor de IA & <br>Especialista em Automação",
-            "hero.desc": "Estudante de Sistemas de Informação (UFPB) e estagiário na Petrobras. Crio soluções inteligentes escaláveis com <span class='hero-accent'>Arquitetura RAG, LangChain e Chatbots com LLMs</span>, unidas a Backend e Automação de Processos.",
+            "hero.desc": "Graduando em Sistemas de Informação (UFPB) e integrante do Projeto Simba (Petrobras). Construo soluções escaláveis com <span class='hero-accent'>RAG Híbrido, LLMs Locais (Ollama) e Agentes de IA</span>, unidas a Backend e Automação de Processos.",
             "hero.btn": "Explorar Projetos",
             "about.title": "Sobre <span>Mim</span>",
-            "about.text1": "Sou estudante de Sistemas de Informação na UFPB e Desenvolvedor de IA & Especialista em Automação, com foco em Backend, LLMOps e Automação Inteligente.",
-            "about.text2": "Possuo experiência prática avançada com Python, construção de arquiteturas RAG (Retrieval-Augmented Generation), Chatbots com LangChain & LLMs, e automação de fluxos utilizando n8n.",
-            "about.text3": "Atualmente estagiando na Petrobras, busco sempre aplicar tecnologias modernas e arquiteturas escaláveis (Node.js, Java, Docker, MySQL) para otimizar fluxos operacionais e resolver problemas complexos.",
+            "about.text1": "Graduando em Sistemas de Informação pela UFPB e integrante do Projeto Simba (Petrobras), com atuação voltada para Engenharia de IA, Arquitetura Backend e Automação de Processos.",
+            "about.text2": "Construo arquiteturas RAG em produção (recuperação híbrida, BM25, embeddings e Contextual Retrieval), agentes com LLMs locais (Ollama), plugins padronizados para agentes (Dev Previsível) e fluxos inteligentes com n8n.",
+            "about.text3": "Experiência prática entregando plataformas full-stack e serviços containerizados com Python, FastAPI, TypeScript, Next.js, Node.js, Java (Spring Boot), PostgreSQL, MySQL, Redis e Docker.",
             "skills.title": "Stack Tecnológica",
             "skills.ai": "Chatbots LLM & IA",
             "projects.title": "Projetos <span>Em Destaque</span>",
@@ -1740,11 +1798,16 @@
             "proj1.desc": "Chatbot simples projetado para automatizar as interações iniciais com clientes. Fornece atendimento 24/7, direciona para informações importantes e coleta solicitações para atendentes humanos, aumentando o engajamento e a satisfação.",
             "proj1.demo": "Testar Chatbot",
             "proj2.title": "Sistema Acadêmico Java",
-            "proj2.desc": "Sistema de gerenciamento para faculdades desenvolvido em Java. Permite o controle completo de alunos, professores, disciplinas e turmas, com funcionalidades para cadastro, remoção, consulta e gerenciamento de notas.",
+            "proj2.desc": "Sistema de gerenciamento acadêmico desenvolvido em Java com padrão MVC e persistência via serialização binária. Controla alunos, professores, disciplinas, turmas, matrículas e médias ponderadas.",
             "proj3.title": "Artemis 2.0 - Assistente Virtual IA",
-            "proj3.desc": "Evolução de um projeto de IA para um assistente virtual moderno e performático. Reconstruído do zero com React, Tailwind, FastAPI e Google Gemini via WebSockets para interações em tempo real.",
+            "proj3.desc": "Assistente virtual IA reconstruído sob arquitetura MVC e microsserviços: React, Vite, Tailwind CSS 4 e Zustand no frontend, integrados a FastAPI, SQLite assíncrono, LLMs locais via Ollama, streaming SSE em tempo real e Docker Compose.",
+            "proj3.gallery": "Galeria 3D",
             "proj4.title": "Santuário Cinzento - ARPG Isométrico 3D",
-            "proj4.desc": "Protótipo de Action RPG isométrico 3D rodando direto no navegador com TypeScript, Vite e Three.js (WebGL). Conta com câmera isométrica, animações procedurais, colisão com wall-sliding e modo PC + Celular via QR Code.",
+            "proj4.desc": "Action RPG isométrico 3D no navegador (Pré-Alfa v0.3) a 60 fps com TypeScript, Vite e Three.js. Conta com 40 modelos GLB no Blender 5.3, mistura esquelética de animações, poderes da Dawnblade, masmorras procedurais e modo PC + Celular via QR Code.",
+            "proj5.title": "Dev Previsível - Plugin para Agentes IA",
+            "proj5.desc": "Plugin em Python de engenharia de contexto com regras determinísticas, templates técnicos versionados, memória entre sessões e revisão anti-viés compatível com Antigravity, Claude Code e Cursor.",
+            "proj6.title": "Sistema Hermes - Gestão em Tempo Real",
+            "proj6.desc": "Ecossistema multi-tenant de automação gastronômica com Next.js 16, TypeScript, Prisma, PostgreSQL e NextAuth v5 (RBAC), sincronizando cardápio digital QR, terminal do garçom, KDS de cozinha e painel administrativo.",
             "proj.link": "Ver Repositório",
             "modal.title": "Iniciar Conexão",
             "modal.desc": "Aberto a novas oportunidades em Ciência de Dados, Automação ou Engenharia de Dados.",
@@ -2016,7 +2079,7 @@
 <!-- Tech Marquee Status Bar -->
 <div id="tech-marquee">
     <div class="marquee-content">
-        // PYTHON // RAG ARCHITECTURE // LANGCHAIN & LLMS // N8N // NODE.JS // JAVA // DOCKER // MYSQL // GIT // REACT // SPRING BOOT // TAILWIND CSS // PYTHON // RAG ARCHITECTURE // LANGCHAIN & LLMS // N8N // NODE.JS // JAVA // DOCKER // MYSQL // GIT // REACT // SPRING BOOT // TAILWIND CSS //
+        // PYTHON // FASTAPI // OLLAMA // RAG ARCHITECTURE // LANGCHAIN & LLMS // N8N // TYPESCRIPT // NEXT.JS // NODE.JS // JAVA // DOCKER // POSTGRESQL // MYSQL // THREE.JS // GIT // REACT // TAILWIND CSS // PYTHON // FASTAPI // OLLAMA // RAG ARCHITECTURE // LANGCHAIN & LLMS // N8N // TYPESCRIPT // NEXT.JS // NODE.JS // JAVA // DOCKER // POSTGRESQL // MYSQL // THREE.JS // GIT // REACT // TAILWIND CSS //
     </div>
 </div>
 

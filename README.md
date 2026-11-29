@@ -72,6 +72,19 @@ flowchart LR
 
 ---
 
+## 🏆 Projetos em Destaque no Portfólio
+
+| Projeto | Stack & Arquitetura | Repositório / Demo |
+|---|---|---|
+| **WhatsApp Node.js Chatbot** | Node.js, automação de atendimento 24/7 e transbordo humano | [Repositório](https://github.com/MATHEUSele/chatbot-project) • [`whatsapp.html`](whatsapp.html) |
+| **Sistema Acadêmico Java** | Java, padrão MVC e persistência via serialização binária | [Repositório](https://github.com/atividadesPLRian/Projeto-Final) |
+| **Artemis 2.0 — Assistente Virtual IA** | React, Vite, Tailwind CSS 4, Zustand, FastAPI, aiosqlite, Ollama (SSE) e Docker | [Repositório](https://github.com/MATHEUSele/chat-estudos-Artemis) • [`artemis.html`](artemis.html) |
+| **Santuário Cinzento — ARPG Isométrico 3D** | TypeScript, Vite, Three.js (WebGL 60 fps), Blender 5.3 (40 modelos GLB) e Wi-Fi QR | [Repositório](https://github.com/MATHEUSele/game-alvorada) |
+| **Dev Previsível — Plugin para Agentes IA** | Python, engenharia de contexto determinística, templates e revisão anti-viés | [Repositório](https://github.com/MATHEUSele/skills) |
+| **Sistema Hermes — Gestão em Tempo Real** | Next.js 16, TypeScript, Prisma, PostgreSQL, NextAuth v5 (RBAC), Cardápio QR e KDS | [Repositório](https://github.com/MATHEUSele/restaurante-pedidos-sistema-hermes) |
+
+---
+
 ## 🗂️ Estrutura
 
 <details open>
@@ -87,6 +100,7 @@ portfolio/
 ├── assets/
 │   ├── banner.svg               # Banner principal do README
 │   ├── demo.svg                 # Demonstração animada em terminal SVG
+│   ├── logo-ele.svg             # Logo vetorial ELE em SVG
 │   └── logo.svg                 # Monograma vetorial M.
 ├── certificados/                # Currículo e 6 certificados em PDF
 ├── images/                      # Vídeos MP4, fundos, perfil PNG, QR codes e capturas Artemis

@@ -437,13 +437,13 @@
         const menuData = {
             rag: {
                 num: "01",
-                menuTitle: "Arquitetura RAG & LangChain",
-                title: "Arquitetura RAG & LangChain (LLMOps)",
-                text: "Desenvolvimento de pipelines de <strong>Retrieval-Augmented Generation (RAG)</strong> em Python para que LLMs respondam com precisão sobre documentos e bases privadas, evitando alucinações.",
+                menuTitle: "Arquitetura RAG Híbrida & LLMs Locais",
+                title: "Arquitetura RAG Híbrida, LangChain & Ollama",
+                text: "Desenvolvimento de pipelines de <strong>Retrieval-Augmented Generation (RAG)</strong> em Python combinando busca semântica e lexical (BM25) para LLMs em nuvem ou locais (Ollama/Qwen) responderem com precisão sobre bases privadas.",
                 bullets: [
-                    "<strong>Ingestão & Chunking:</strong> Processamento de PDFs e dados com <code>RecursiveCharacterTextSplitter</code>.",
-                    "<strong>Vector Search:</strong> Indexação semântica com embeddings para recuperação de contexto relevante.",
-                    "<strong>Orquestração:</strong> Cadeias modulares integrando <code>LangChain</code> e Google Gemini / OpenAI."
+                    "<strong>Recuperação Híbrida:</strong> Combinação de <code>BM25</code>, embeddings vetoriais e <em>Contextual Retrieval</em>.",
+                    "<strong>Agentes & LLMs Locais:</strong> Execução local via <code>Ollama</code> (modelos Qwen) com <em>tool calling</em> e memória de contexto.",
+                    "<strong>Avaliação Contínua:</strong> Validação da qualidade de recuperação e prevenção de alucinações."
                 ],
                 fileName: "rag_pipeline.py",
                 code: `from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
@@ -467,30 +467,28 @@ def build_rag_agent(docs):
             },
             fastapi: {
                 num: "02",
-                menuTitle: "APIs em Tempo Real (FastAPI + WebSockets)",
-                title: "Backend Assíncrono com FastAPI & WebSockets",
-                text: "Construção de APIs de baixa latência com <strong>FastAPI</strong> e <code>asyncio</code>. Aplicado no <strong>Artemis 2.0</strong> para comunicação bidirecional em tempo real entre o frontend React e o modelo de IA.",
+                menuTitle: "APIs em Tempo Real (FastAPI + SSE & WebSockets)",
+                title: "Backend Assíncrono com FastAPI, SSE & WebSockets",
+                text: "Construção de APIs de baixa latência com <strong>FastAPI</strong>, <code>aiosqlite</code> e <code>asyncio</code>. Aplicado no <strong>Artemis 2.0</strong> (<code>chat-estudos-Artemis</code>) para streaming de respostas em tempo real entre React e Ollama.",
                 bullets: [
-                    "<strong>Streaming via WebSockets:</strong> Entrega de respostas token a token em tempo real.",
-                    "<strong>Tipagem Forte:</strong> Validação de payloads e schemas com <code>Pydantic</code>.",
-                    "<strong>Performance Assíncrona:</strong> Execução não-bloqueante para múltiplas conexões simultâneas."
+                    "<strong>Streaming em Tempo Real:</strong> Entrega token a token via <code>SSE (EventSource)</code> e <code>WebSockets</code>.",
+                    "<strong>Arquitetura MVC & Docker:</strong> Controllers desacoplados, ORM SQLAlchemy e schemas <code>Pydantic</code>.",
+                    "<strong>Persistência Assíncrona:</strong> Conexões não-bloqueantes com SQLite (aiosqlite), PostgreSQL e Redis."
                 ],
-                fileName: "artemis_ws_server.py",
-                code: `from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+                fileName: "artemis_sse_server.py",
+                code: `from fastapi import FastAPI
+from fastapi.responses import StreamingResponse
 
-app = FastAPI(title="Artemis 2.0 - Realtime AI")
+app = FastAPI(title="Artemis 2.0 - FastAPI + Ollama SSE")
 
-@app.websocket("/ws/chat")
-async def websocket_assistant(ws: WebSocket):
-    await ws.accept()
-    try:
-        while True:
-            query = await ws.receive_text()
-            async for token in stream_gemini_response(query):
-                await ws.send_json({"type": "stream", "content": token})
-            await ws.send_json({"type": "done"})
-    except WebSocketDisconnect:
-        print("Conexão encerrada.")`
+@app.get("/api/chat/stream")
+async def stream_chat(prompt: str):
+    async def event_generator():
+        async for token in stream_ollama_model(prompt):
+            yield f"data: {token}\\n\\n"
+        yield "data: [DONE]\\n\\n"
+
+    return StreamingResponse(event_generator(), media_type="text/event-stream")`
             },
             automation: {
                 num: "03",
@@ -550,21 +548,21 @@ def fetch_active_metrics(limit: int = 50) -> list[dict]:
             },
             experience: {
                 num: "05",
-                menuTitle: "Experiência Prática (Petrobras & UFPB)",
-                title: "Aplicação Real: Petrobras, UFPB & Projetos",
-                text: "União da base acadêmica em <strong>Sistemas de Informação (UFPB)</strong> com a atuação corporativa na <strong>Petrobras</strong>, criando soluções escaláveis de automação e IA.",
+                menuTitle: "Experiência Prática (Projeto Simba / Petrobras & UFPB)",
+                title: "Aplicação Real: Projeto Simba (Petrobras), UFPB & Projetos",
+                text: "União da base acadêmica em <strong>Sistemas de Informação (UFPB)</strong> com a atuação no <strong>Projeto Simba (Petrobras)</strong>, construindo sistemas de IA, plugins para agentes e automações escaláveis.",
                 bullets: [
-                    "<strong>Petrobras:</strong> Otimização de fluxos operacionais e automação de processos internos.",
-                    "<strong>UFPB:</strong> Pesquisa e desenvolvimento em arquitetura de software, dados e inteligência artificial.",
-                    "<strong>Projetos em Produção:</strong> Assistente virtual Artemis 2.0, chatbots 24/7 e sistemas de gestão."
+                    "<strong>Projeto Simba (Petrobras):</strong> Engenharia de IA, pipelines de dados e automação de fluxos operacionais.",
+                    "<strong>Dev Previsível (Plugin Python):</strong> Padronização de skills, memória entre sessões e revisão anti-viés para agentes de código.",
+                    "<strong>Projetos em Produção:</strong> Artemis 2.0 (FastAPI + Ollama + SSE), Sistema Hermes (Next.js + Postgres) e Santuário Cinzento (Three.js 3D)."
                 ],
                 fileName: "matheus_profile.py",
                 code: `profile = {
     "nome": "Matheus E. L. Eleoterio",
     "role": "AI Developer & Automation Specialist",
     "formacao": "Sistemas de Informação - UFPB",
-    "experiencia": "Estagiário na Petrobras",
-    "stack": ["Python", "RAG", "LangChain", "FastAPI", "n8n", "Docker", "MySQL"]
+    "experiencia": "Integrante do Projeto Simba (Petrobras)",
+    "stack": ["Python", "FastAPI", "RAG Híbrido", "Ollama", "LangChain", "n8n", "Docker", "PostgreSQL"]
 }`
             }
         };
