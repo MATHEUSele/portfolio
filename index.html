@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Matheus E. L. Eleoterio | AI Developer & Automation Specialist</title>
+    <title>Matheus E. L. Eleoterio | AI Developer & Automation</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,7 +109,12 @@
             font-weight: 600;
             font-family: 'Inter Tight', sans-serif;
             transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
+
+        .lang-flag { font-size: 1rem; line-height: 1; }
 
         .btn-lang:hover {
             border-color: var(--verde-limao);
@@ -558,6 +563,24 @@
             gap: 15px;
         }
 
+        .cert-item:nth-child(n + 5) { display: none; }
+        .cert-list.expanded .cert-item:nth-child(n + 5) { display: flex; }
+
+        .cert-toggle {
+            width: 100%;
+            margin-top: 18px;
+            padding: 11px 16px;
+            background: transparent;
+            color: var(--verde-limao);
+            border: 1px solid rgba(163, 230, 53, 0.35);
+            border-radius: 4px;
+            font: 600 0.9rem 'Inter Tight', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cert-toggle:hover { background: rgba(163, 230, 53, 0.08); border-color: var(--verde-limao); }
+
         .cert-item {
             display: flex;
             align-items: center;
@@ -964,6 +987,15 @@
         }
 
         @media (max-width: 600px) {
+            header { padding: 12px 16px; }
+            .logo { font-size: 1.25rem; }
+            .header-actions { gap: 8px; }
+            .btn-lang { padding: 7px 9px; }
+            section { padding-left: 18px !important; padding-right: 18px !important; }
+            .sobre-card { padding: 22px 18px !important; }
+            .cert-item { padding: 13px; }
+            .cert-item-info h4 { font-size: 0.95rem; }
+            .cert-item-info p { font-size: 0.82rem; }
             .about-showcase { gap: 14px; margin-bottom: 30px; }
             .about-avatar-wrap { width: 130px; height: 130px; }
             .about-avatar-circle { width: 130px; height: 130px; }
@@ -978,6 +1010,12 @@
             .about-mosaic-col:nth-child(3) { display: none; }
             .tech-tile-img { height: 54px; padding: 8px; }
             .tech-tile-img img, .tech-tile-img svg { width: 32px; height: 32px; }
+        }
+
+        @media (max-width: 380px) {
+            #hero h1 { font-size: 2.35rem; }
+            .btn-lang { font-size: 0.8rem; }
+            .mobile-nav { width: min(280px, 88vw); padding-left: 28px; padding-right: 28px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1068,7 +1106,9 @@
         <a href="#curriculo" class="hover-target" data-i18n="nav.curriculum">Curriculum</a>
     </nav>
     <div class="header-actions">
-        <button id="lang-toggle" class="btn-lang hover-target" onclick="toggleLanguage()">PT</button>
+        <button id="lang-toggle" class="btn-lang hover-target" onclick="toggleLanguage()" aria-label="Mudar idioma">
+            <span class="lang-flag" aria-hidden="true">🇧🇷</span><span id="lang-label">PT</span>
+        </button>
         <button class="btn-contato hover-target" onclick="toggleModal()" data-i18n="nav.contact">Contact</button>
         <button class="hamburger" id="hamburger" aria-label="Abrir menu" onclick="toggleMobileNav()">
             <span></span>
@@ -1106,7 +1146,7 @@
 
     <div class="hero-content reveal">
         <span class="tagline" id="typewriter"></span>
-        <h1 data-i18n="hero.title">AI Developer & <br>Automation Specialist</h1>
+        <h1 data-i18n="hero.title">AI Developer & <br>Automation</h1>
         <p data-i18n="hero.desc">Information Systems student (UFPB) and member of Projeto Simba (Petrobras). I build scalable AI solutions with <span class="hero-accent">Hybrid RAG, Local LLMs (Ollama) &amp; AI Agents</span>, combined with Backend &amp; Process Automation.</p>
         <a href="#projetos" class="btn-primary hover-target" data-i18n="hero.btn">Explore Projects</a>
     </div>
@@ -1458,6 +1498,7 @@
                             </div>
                         </a>
                     </div>
+                    <button type="button" class="cert-toggle hover-target" id="cert-toggle" onclick="toggleCertificates()" aria-expanded="false" data-i18n="certs.showMore">Show more certificates</button>
                 </div>
             </div>
         </div>
@@ -1727,7 +1768,7 @@
             "nav.skills": "Skills",
             "nav.curriculum": "Curriculum",
             "nav.contact": "Contact",
-            "hero.title": "AI Developer & <br>Automation Specialist",
+            "hero.title": "AI Developer & <br>Automation",
             "hero.desc": "Information Systems student (UFPB) and member of Projeto Simba (Petrobras). I build scalable AI solutions with <span class='hero-accent'>Hybrid RAG, Local LLMs (Ollama) &amp; AI Agents</span>, combined with Backend &amp; Process Automation.",
             "hero.btn": "Explore Projects",
             "about.title": "About <span>Me</span>",
@@ -1759,6 +1800,8 @@
             "modal.msg": "Proposal Details or Message",
             "modal.btn": "Transmit Data",
             "certs.title": "Certifications",
+            "certs.showMore": "Show more certificates",
+            "certs.showLess": "Show fewer certificates",
             "certs.view": "View PDF",
             "certs.desc1": "Strengthens the technical foundation in IT fundamentals, essential for developing robust automation solutions.",
             "certs.desc2": "Practical experience that adds analytical vision and the ability to apply data and technology to real-world impact projects.",
@@ -1791,7 +1834,7 @@
             "nav.skills": "Habilidades",
             "nav.curriculum": "Currículo",
             "nav.contact": "Contato",
-            "hero.title": "Desenvolvedor de IA & <br>Especialista em Automação",
+            "hero.title": "Desenvolvedor de IA & <br>Automação",
             "hero.desc": "Graduando em Sistemas de Informação (UFPB) e integrante do Projeto Simba (Petrobras). Construo soluções escaláveis com <span class='hero-accent'>RAG Híbrido, LLMs Locais (Ollama) e Agentes de IA</span>, unidas a Backend e Automação de Processos.",
             "hero.btn": "Explorar Projetos",
             "about.title": "Sobre <span>Mim</span>",
@@ -1823,6 +1866,8 @@
             "modal.msg": "Detalhes da Proposta ou Mensagem",
             "modal.btn": "Transmitir Dados",
             "certs.title": "Certificados",
+            "certs.showMore": "Mostrar mais certificados",
+            "certs.showLess": "Mostrar menos certificados",
             "certs.view": "Visualizar PDF",
             "certs.desc1": "Fortalece a base técnica em fundamentos de tecnologia, essencial para o desenvolvimento de soluções robustas de automação.",
             "certs.desc2": "Experiência prática que agrega visão analítica e capacidade de aplicar dados e tecnologia a contextos do mundo real e projetos de impacto.",
@@ -1854,7 +1899,7 @@
 
     function toggleLanguage() {
         currentLang = currentLang === 'en' ? 'pt' : 'en';
-        document.getElementById('lang-toggle').innerText = currentLang === 'en' ? 'PT' : 'EN';
+        document.getElementById('lang-label').innerText = currentLang === 'en' ? 'PT' : 'EN';
         document.documentElement.lang = currentLang;
         
         // Atualiza textos normais (HTML)
@@ -1865,6 +1910,14 @@
             }
         });
 
+        const certToggle = document.getElementById('cert-toggle');
+        if (certToggle) {
+            const certKey = document.getElementById('cert-list').classList.contains('expanded')
+                ? 'certs.showLess'
+                : 'certs.showMore';
+            certToggle.innerHTML = translations[currentLang][certKey];
+        }
+
         // Atualiza placeholders dos inputs
         document.querySelectorAll('[data-i18n-ph]').forEach(el => {
             const key = el.getAttribute('data-i18n-ph');
@@ -1872,6 +1925,15 @@
                 el.placeholder = translations[currentLang][key];
             }
         });
+    }
+
+    function toggleCertificates() {
+        const list = document.getElementById('cert-list');
+        const button = document.getElementById('cert-toggle');
+        const expanded = list.classList.toggle('expanded');
+        button.setAttribute('aria-expanded', expanded);
+        const key = expanded ? 'certs.showLess' : 'certs.showMore';
+        button.innerHTML = translations[currentLang][key];
     }
 
     // 2. Header Style on Scroll & Progress Bar
