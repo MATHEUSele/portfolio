@@ -33,7 +33,7 @@ Landing page estática bilíngue (EN/PT), mosaicos 3D animados, simulações int
 
 O site reúne trajetória acadêmica e profissional, stack técnica, certificados em PDF, currículo e demonstrações práticas de projetos em uma interface direta, leve e responsiva.
 
-- **Mosaicos 3D animados em CSS puro:** A seção *About Me* ([`index.html`](index.html)) exibe um mosaico 3D em colunas alternadas com as tecnologias da stack ao lado do avatar, enquanto a galeria do projeto Artemis 2.0 ([`artemis.html`](artemis.html)) alterna suavemente entre parede 3D inclinada e grade com *lightbox*.
+- **Mosaicos 3D animados em CSS puro:** A seção *About Me* ([`index.html`](index.html)) exibe um mosaico 3D em colunas alternadas com as tecnologias da stack ao lado do avatar, enquanto a galeria do projeto Artemis 3.0 ([`artemis.html`](artemis.html)) alterna suavemente entre parede 3D inclinada e grade com *lightbox*.
 - **Demos interativas executáveis no navegador:** Páginas dedicadas simulam ao vivo a execução da stack Python/RAG ([`python.html`](python.html)) e o fluxo de atendimento de um chatbot estilo WhatsApp Web ([`whatsapp.html`](whatsapp.html)).
 - **Experiência completa sem dependências de build:** Alternância dinâmica de idioma (**EN / PT**) via JavaScript, cursor customizado, canvas de partículas no Hero, visualizador modal de currículo e acesso direto aos certificados em PDF em `certificados/`.
 
@@ -64,7 +64,7 @@ flowchart LR
 | Item / Página | Ícone | O que faz | Entrada / Saída |
 |---|:---:|---|---|
 | [`index.html`](index.html) | 🌐 | Landing page principal com Hero em vídeo/partículas, *About Me* com mosaico 3D de tecnologias, certificados, projetos e currículo | Toggle `EN / PT` e modais → Visualização e downloads em PDF |
-| [`artemis.html`](artemis.html) | 🖼️ | Galeria do **Artemis 2.0** com parede em mosaico 3D animado, alternância fluida para grade e modal *lightbox* com navegação por teclado | Clique nas janelas / botão de vista → Preview ampliado (`5` telas reais) |
+| [`artemis.html`](artemis.html) | 🖼️ | Galeria do **Artemis 3.0** com parede em mosaico 3D animado, alternância fluida para grade e modal *lightbox* com navegação por teclado | Clique nas janelas / botão de vista → Preview ampliado (`5` telas reais) |
 | [`python.html`](python.html) | 🐍 | Demonstração interativa de arquitetura Python (FastAPI, RAG, LangChain e automação) em interface estilo chat | Seleção de comandos no menu → Respostas simuladas em tempo real |
 | [`whatsapp.html`](whatsapp.html) | 💬 | Simulação interativa de chatbot Node.js em interface inspirada no WhatsApp Web | Interação no chat → Fluxo de respostas automatizadas |
 | [`certificados/`](certificados) | 📄 | Repositório local de currículo (`Modern Minimalist CV Resume.pdf`) e 6 certificados | Abertura no navegador ou download direto via `index.html` |
@@ -76,12 +76,12 @@ flowchart LR
 
 | Projeto | Stack & Arquitetura | Repositório / Demo |
 |---|---|---|
-| **WhatsApp Node.js Chatbot** | Node.js, automação de atendimento 24/7 e transbordo humano | [Repositório](https://github.com/MATHEUSele/chatbot-project) • [`whatsapp.html`](whatsapp.html) |
-| **Sistema Acadêmico Java** | Java, padrão MVC e persistência via serialização binária | [Repositório](https://github.com/atividadesPLRian/Projeto-Final) |
-| **Artemis 2.0 — Assistente Virtual IA** | React, Vite, Tailwind CSS 4, Zustand, FastAPI, aiosqlite, Ollama (SSE) e Docker | [Repositório](https://github.com/MATHEUSele/chat-estudos-Artemis) • [`artemis.html`](artemis.html) |
-| **Santuário Cinzento — ARPG Isométrico 3D** | TypeScript, Vite, Three.js (WebGL 60 fps), Blender 5.3 (40 modelos GLB) e Wi-Fi QR | [Repositório](https://github.com/MATHEUSele/game-alvorada) |
-| **Dev Previsível — Plugin para Agentes IA** | Python, engenharia de contexto determinística, templates e revisão anti-viés | [Repositório](https://github.com/MATHEUSele/skills) |
-| **Sistema Hermes — Gestão em Tempo Real** | Next.js 16, TypeScript, Prisma, PostgreSQL, NextAuth v5 (RBAC), Cardápio QR e KDS | [Repositório](https://github.com/MATHEUSele/restaurante-pedidos-sistema-hermes) |
+| **WhatsApp Node.js Chatbot** | Node.js, menu interativo, localização, transbordo humano e persistência SQLite | [Repositório](https://github.com/MATHEUSele/chatbot-project) • [`whatsapp.html`](whatsapp.html) |
+| **Sistema Acadêmico Java** | Java, MVC, injeção de dependência e persistência binária para gestão acadêmica | [Repositório](https://github.com/atividadesPLRian/Projeto-Final) |
+| **Artemis 3.0 — Assistente de IA Local** | React, FastAPI, Ollama, SQLite/FTS5, streaming SSE e execução nativa ou Docker | [Repositório](https://github.com/MATHEUSele/chat-estudos-Artemis) • [`artemis.html`](artemis.html) |
+| **Santuário Cinzento — ARPG Isométrico 3D** | TypeScript, Vite, Three.js/WebGL, Blender 5.3, masmorras procedurais e controles Wi-Fi QR | [Repositório](https://github.com/MATHEUSele/game-alvorada) |
+| **Dev Previsível — Plugin para Agentes IA** | Python, regras determinísticas, templates versionados, skills padronizadas e integrações MCP | [Repositório](https://github.com/MATHEUSele/skills) |
+| **Sistema Hermes — Gestão em Tempo Real** | Next.js 16, TypeScript, Prisma, PostgreSQL, QR, terminais, KDS e painel multi-tenant | [Repositório](https://github.com/MATHEUSele/restaurante-pedidos-sistema-hermes) |
 
 ---
 
@@ -104,7 +104,8 @@ portfolio/
 │   └── logo.svg                 # Monograma vetorial M.
 ├── certificados/                # Currículo e 6 certificados em PDF
 ├── images/                      # Vídeos MP4, fundos, perfil PNG, QR codes e capturas Artemis
-├── artemis.html                 # Galeria 3D + grade do projeto Artemis 2.0
+├── docs/                        # Histórico e temas de posts do LinkedIn
+├── artemis.html                 # Galeria 3D + grade do projeto Artemis 3.0
 ├── index.html                   # Landing page principal (HTML, CSS e JS + i18n)
 ├── LICENSE                      # Licença MIT
 ├── python.html                  # Demo interativa da stack Python
